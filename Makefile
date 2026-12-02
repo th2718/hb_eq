@@ -1,10 +1,11 @@
 EXEC = hb_eq
-CLIB = -lm -lasound
+CFLAGS = -pthread $(shell pkg-config --cflags gtk4)
+CLIB = -lm -lasound $(shell pkg-config --libs gtk4)
 
 .PHONY: clean
 
-$(EXEC): hb_eq.c audio.c audio.h filter.c filter.h
-	gcc -o $@ $(filter %.c, $^) $(CLIB)
+$(EXEC): hb_eq.c audio.c audio.h filter.c filter.h ui.c ui.h
+	gcc -o $@ $(filter %.c, $^) $(CFLAGS) $(CLIB)
 
 clean:
 	rm -f $(EXEC)

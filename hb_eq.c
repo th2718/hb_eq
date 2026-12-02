@@ -1,4 +1,5 @@
 #include "audio.h"
+#include "ui.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -40,16 +41,13 @@ int main(int argc, char *argv[]){
 	// dBgain, f0, Fs, S
 	calcCoeffs(4.5, 175.0, 44100.0, 1.0, &eq);
 	pthread_create(&audio_id, NULL, play, &audio_data);
-	printf("Running...\n");
 
-	while(1){
-		char ui = getchar();
-		if(ui == 'q'){
-			break;
-		}
-	}
+	GtkApplication *app = gtk_application_new("org.th2718.hbeq", G_APPLICATION_DEFAULT_FLAGS);
+	g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
 
-	printf("Stopping...\n");
+	int status = g_application_run(G_APPLICATION(app), argc, argv);
+	g_object_unref(app);
+
 	audio_data.playing = 0;
 	pthread_join(audio_id, NULL);
 	free(inbuf);
