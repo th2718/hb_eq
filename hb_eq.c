@@ -38,12 +38,14 @@ int main(int argc, char *argv[]){
 		1
 	};
 
+	initFilter(&eq);
 	// dBgain, f0, Fs, S
 	calcCoeffs(4.5, 175.0, 44100.0, 1.0, &eq);
 	pthread_create(&audio_id, NULL, play, &audio_data);
 
+	setenv("GSK_RENDERER", "cairo", 0);
 	GtkApplication *app = gtk_application_new("org.th2718.hbeq", G_APPLICATION_DEFAULT_FLAGS);
-	g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
+	g_signal_connect(app, "activate", G_CALLBACK(activate), &eq);
 
 	int status = g_application_run(G_APPLICATION(app), argc, argv);
 	g_object_unref(app);

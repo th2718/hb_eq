@@ -24,3 +24,5 @@ $$
 y[n] = \frac{b_0}{a_0}x[n] + \frac{b_1}{a_0}x[n-1] + \frac{b_2}{a_0}x[n-2] - \frac{a_1}{a_0}y[n-1] - \frac{a_2}{a_0}y[n-2]
 \end{equation}
 $$
+
+![bode](doc/tf.svg)

@@ -2,6 +2,7 @@
 #define FILTER_H
 
 #include <stddef.h> // size_t
+#include <stdatomic.h>
 
 typedef struct {
     double a[3];
@@ -14,6 +15,7 @@ typedef struct {
     double yL2;
     double yR1;
     double yR2;
+	_Atomic double dBgain;
 }hbEQ;
 
 void initFilter(hbEQ *eq);

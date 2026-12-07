@@ -1,9 +1,9 @@
 #include "ui.h"
 
 static void on_slider_changed(GtkRange *range, gpointer user_data){
+	hbEQ *eq = (hbEQ *)user_data;
 	double value = gtk_range_get_value(range);
-
-	// to-do: update dB value in filter
+	atomic_store(&eq->dBgain, value);
 }
 
 void activate(GtkApplication *app, gpointer user_data){
@@ -19,7 +19,7 @@ void activate(GtkApplication *app, gpointer user_data){
 	gtk_widget_set_margin_top(dBscale, 20);
 	gtk_widget_set_margin_bottom(dBscale, 20);
 
-	g_signal_connect(dBscale, "value-changed", G_CALLBACK(on_slider_changed), NULL);
+	g_signal_connect(dBscale, "value-changed", G_CALLBACK(on_slider_changed), user_data);
 
 	gtk_window_set_child(GTK_WINDOW(window), dBscale);
 	gtk_window_present(GTK_WINDOW(window));

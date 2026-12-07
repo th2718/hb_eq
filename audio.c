@@ -86,6 +86,8 @@ void *play(void *arg){
 	float *inbuf = audio_data->inbuf;
 	float *outbuf = audio_data->outbuf;
 	hbEQ *eq = audio_data->eq;
+	double last_dBgain = atomic_load(&eq->dBgain);
+	double current_dBgain;
 	snd_pcm_sframes_t frames_read;
 	snd_pcm_sframes_t frames_written;
 
@@ -100,7 +102,14 @@ void *play(void *arg){
 			else{
 				fprintf(stderr, "Read error: %s\n", snd_strerror(frames_read));
 			}
-			return NULL;
+			continue;
+		}
+
+		current_dBgain = atomic_load(&eq->dBgain);
+
+		if(current_dBgain != last_dBgain){
+			calcCoeffs(current_dBgain, 175.0, 44100.0, 1.0, eq);
+			last_dBgain = current_dBgain;
 		}
 
 		applyFilter(inbuf, outbuf, eq, frames_read);
