@@ -85,9 +85,15 @@ void *play(void *arg){
 	snd_pcm_t *pcm_out = audio_data->pcm_out;
 	float *inbuf = audio_data->inbuf;
 	float *outbuf = audio_data->outbuf;
+
 	hbEQ *eq = audio_data->eq;
 	double last_dBgain = atomic_load(&eq->dBgain);
 	double current_dBgain;
+	double last_f0 = atomic_load(&eq->f0);
+	double current_f0;
+	double last_S = atomic_load(&eq->S);
+	double current_S;
+
 	snd_pcm_sframes_t frames_read;
 	snd_pcm_sframes_t frames_written;
 
@@ -106,10 +112,14 @@ void *play(void *arg){
 		}
 
 		current_dBgain = atomic_load(&eq->dBgain);
+		current_f0 = atomic_load(&eq->f0);
+		current_S = atomic_load(&eq->S);
 
-		if(current_dBgain != last_dBgain){
-			calcCoeffs(current_dBgain, 175.0, 44100.0, 1.0, eq);
+		if(current_dBgain != last_dBgain || current_f0 != last_f0 || current_S != last_S){
+			calcCoeffs(current_dBgain, current_f0, 44100.0, current_S, eq);
 			last_dBgain = current_dBgain;
+			last_f0 = current_f0;
+			last_S = current_S;
 		}
 
 		applyFilter(inbuf, outbuf, eq, frames_read);

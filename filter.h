@@ -16,6 +16,8 @@ typedef struct {
     double yR1;
     double yR2;
 	_Atomic double dBgain;
+	_Atomic double f0;
+	_Atomic double S;
 }hbEQ;
 
 void initFilter(hbEQ *eq);

@@ -11,6 +11,10 @@ void initFilter(hbEQ *eq){
     eq->yL2 = 0;
     eq->yR1 = 0;
     eq->yR2 = 0;
+
+	atomic_store(&eq->dBgain, 3.0);
+	atomic_store(&eq->f0, 175.0);
+	atomic_store(&eq->S, 1.0);
 }
 
 void calcCoeffs(double dBgain, double f0, double Fs, double S, hbEQ *eq){
